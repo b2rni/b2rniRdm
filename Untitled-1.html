@@ -1,0 +1,139 @@
+e<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>b2rni</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --glow: #00eaff;
+      --bg: #0a0f1f;
+      --text: #eaffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Orbitron', system-ui, sans-serif;
+    }
+
+    /* Background image */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+      filter: contrast(1.05) saturate(1.1) brightness(0.6);
+      transform: scale(1.02);
+    }
+
+    /* Subtle moving light overlay */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 30% 20%, rgba(0,234,255,0.25), transparent 35%),
+                  radial-gradient(circle at 70% 80%, rgba(0,150,255,0.20), transparent 40%);
+      animation: drift 16s linear infinite;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(-3%,2%) scale(1.03); }
+      100% { transform: translate(0,0) scale(1); }
+    }
+
+    /* Centered name with lighting effect */
+    .title {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(3rem, 10vw, 9rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-shadow:
+        0 0 12px rgba(0,234,255,0.8),
+        0 0 28px rgba(0,234,255,0.6),
+        0 0 64px rgba(0,234,255,0.35);
+      filter: saturate(1.2);
+      animation: glowPulse 2.4s ease-in-out infinite, flicker 9s linear infinite;
+    }
+
+    /* Neon border behind text */
+    .title::before {
+      content: "";
+      position: absolute;
+      inset: -0.35em -0.25em;
+      border: 3px solid rgba(0,234,255,0.25);
+      box-shadow:
+        0 0 18px rgba(0,234,255,0.45),
+        inset 0 0 24px rgba(0,234,255,0.25);
+      border-radius: 0.12em;
+      backdrop-filter: blur(1px);
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 10px rgba(0,234,255,0.7),
+          0 0 22px rgba(0,234,255,0.55),
+          0 0 52px rgba(0,234,255,0.3);
+      }
+      50% {
+        text-shadow:
+          0 0 14px rgba(0,234,255,0.95),
+          0 0 32px rgba(0,234,255,0.75),
+          0 0 80px rgba(0,234,255,0.45);
+      }
+    }
+
+    /* Soft, occasional flicker to feel “electrified” */
+    @keyframes flicker {
+      0%, 10%, 100% { opacity: 1; }
+      11% { opacity: 0.92; }
+      12% { opacity: 1; }
+      46% { opacity: 1; }
+      47% { opacity: 0.88; }
+      48% { opacity: 1; }
+      75% { opacity: 1; }
+      76% { opacity: 0.94; }
+      77% { opacity: 1; }
+    }
+
+    /* Small footer credit or instruction */
+    .hint {
+      position: absolute;
+      bottom: 24px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(234,255,255,0.75);
+    }
+
+    /* Mobile spacing */
+    @media (max-width: 480px) {
+      .title { letter-spacing: 0.08em; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <h1 class="title">b2rni</h1>
+    <div class="hint">Replace the background image URL in CSS to use your own.</div>
+  </main>
+</body>
+</html>
